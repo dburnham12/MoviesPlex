@@ -1,0 +1,43 @@
+/* Due to similarities using this same css file for add movie and edit movie pages */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem;
+}
+
+#form-container {
+    width: 100%;
+}
+
+#form-container h2 {
+    background-color: #222222;
+    border: 2px solid lightgrey;
+    border-radius: 0 1rem 1rem 1rem;
+    padding: 1rem;
+}
+
+#cast-group {
+    border: 1px solid lightgrey;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+#cast-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#showtime-group {
+    border: 1px solid lightgrey;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+h6 {
+    border-bottom: 1px solid lightgrey;
+}

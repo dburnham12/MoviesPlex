@@ -1,0 +1,59 @@
+/* CSS for movie show page */
+#movie-container {
+    align-items: flex-start;
+    display: flex;
+    width: 100%;
+}
+
+#movie-container img {
+    max-width: 450px;
+    height: auto;
+}
+
+#movie-content {
+    padding: 0 1rem;
+}
+
+#movie-content span {
+    font-weight: normal;
+}
+
+#movie-title {
+    border: 2px solid lightgrey;
+    border-radius: 0 1rem 1rem 1rem;
+    padding: 1rem;
+    background-color: #222222;
+}
+
+.movie-content-section {
+    padding: 0 1rem 1rem 1rem;
+}
+
+h4 {
+    padding: 0.25rem 0.5rem;
+    background-color: #191919;
+    border: 1px solid lightgrey;
+    border-radius: 0 0.5rem 0.5rem 0.5rem;
+    margin: 0.5rem;
+}
+
+#movie-content h6 {
+    color: black;
+}
+
+/* on very small screens */
+@media only screen and (max-width: 900px) {
+    #movie-container {
+        flex-direction: column;
+    }
+
+    #movie-container img {
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    #movie-content {
+        padding: 1rem 0;
+    }
+}

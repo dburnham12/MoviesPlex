@@ -1,0 +1,21 @@
+/* CSS for the book ticket page */
+#poster-image {
+    display: block;
+    height: 300px;
+    width: auto;
+    margin: 0 auto;
+}
+
+h2 {
+    background-color: #222222;
+    border: 2px solid lightgrey;
+    border-radius: 0 1rem 1rem 1rem;
+    padding: 1rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}

@@ -1,0 +1,111 @@
+/* CSS for movies index page*/
+#title-container {
+    border: 2px solid lightgrey;
+    border-radius: 0 1rem 1rem 1rem;
+    background-color: #222222;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+#filter-container {
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+#filter-container h6 {
+    margin: 0;
+    padding: 0.25rem 0;
+}
+
+#filter-container form {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 2px solid white;
+    align-items: flex-end;
+}
+
+#filter-picker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#filter-picker select {
+    border-radius: 0.25rem;
+    height: 2.25rem;
+}
+
+#age-rating-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+#movie-card-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+    justify-items: center;
+}
+
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #222222;
+    border-radius: 1rem;
+    max-width: 350px;
+}
+
+.movie-card img {
+    border-radius: 1rem 1rem 0 0;
+    height: auto;
+    width: 100%;
+}
+
+.movie-card-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.movie-card-info {
+    margin: 1rem;
+}
+
+.movie-button-container {
+    margin: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.movie-button-section {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media only screen and (max-width: 600px) {
+    #filter-container form {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    #age-rating-container {
+        padding-top: 0.5rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+}
+
+/* on very small screens */
+@media only screen and (max-width: 400px) {
+    #movie-card-container {
+        grid-template-columns: 1fr;
+    }
+}

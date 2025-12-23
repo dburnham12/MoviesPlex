@@ -1,0 +1,43 @@
+/* CSS for the ticketsIndexPage */
+h2 {
+    background-color: #222222;
+    border: 2px solid lightgrey;
+    border-radius: 0 1rem 1rem 1rem;
+    padding: 1rem;
+}
+
+#no-ticket-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    border: 2px dashed lightgrey;
+}
+
+#tickets-container {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+
+.ticket-card {
+    background-color: #222222;
+    border: 1px solid lightgrey;
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.25rem;
+}
+
+span {
+    font-weight: normal;
+}
+
+/* on very small screens */
+@media only screen and (max-width: 400px) {
+    #tickets-container {
+        grid-template-columns: 1fr;
+    }
+}

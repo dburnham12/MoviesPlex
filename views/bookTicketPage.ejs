@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+        crossorigin="anonymous"
+    />
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+        crossorigin="anonymous"
+    ></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/pages/bookTicketPage.css" />
+    <!-- Set title to site name - description including the movie title -->
+    <title>MoviesPLEX - Book Ticket <%= movie.title %></title>
+</head>
+<body>
+    <!-- Including the navbar on the page -->
+    <%- include("./partials/navbar") %>
+    <!-- Including the background image used across the site-->
+    <div id="background-image"></div>
+    <main>
+        <!-- Implementing a content container so that we will see the background image on large screens and no background on smaller 
+        screens -->
+        <div id="page-container">
+            <!-- Message at the top of page indicating we are booking a ticket for a specific movie-->
+            <h2>Booking ticket for <%= movie.title %></h2>
+            <!-- Poster image for the movie that we are booking for -->
+            <img id="poster-image" src="<%= movie.poster %>" alt="<%= movie.title %> poster">
+            <!-- Form used for submitting data for the ticket that we are currently booking -->
+            <form action="/movies/tickets" method="post">
+                <!-- hidden input field to send the movie id to the server -->
+                <!-- 
+                    https://www.w3schools.com/tags/att_input_type_hidden.asp
+                    Information Used - Changing the type of the input field to hidden so that it is not modifiable or seen but is still
+                    sent to the server
+                    Influence - Code adapted from this source to allow me to send necessary data to the backend
+                -->
+                <input type="hidden" name="movie" value="<%= movie._id %>" />
+
+                <!-- Showtimes select field, iterates through showtimes and adds them to the list of selections -->
+                <div>
+                    <label for="showtime">Select a showtime</label>
+                    <select name="showtime" class="form-select" id="showtime">
+                        <% for(let i = 0; i < movie.showtimes.length; i++) { %>
+                            <option value="<%=movie.showtimes[i]  %>"><%=movie.showtimes[i]  %></option>
+                        <% } %>
+                    </select>
+                </div>
+
+                <!-- Seat number input and label -->
+                <div>
+                    <label for="seat-number">Select a seat number</label>
+                    <input type="number" class="form-control" name="seatNumber" id="seat-number" min="1" max="10" value="1"/>
+                </div>
+
+                <!-- Name input and label -->
+                <div>
+                    <label for="name">Enter your name</label>
+                    <input type="text" class="form-control" name="name" id="name" required/>
+                </div>
+
+                <!-- Email input and label -->
+                <div>
+                    <label for="email">Enter your email</label>
+                    <input type="email" class="form-control" name="email" id="email" required/>
+                </div>
+                
+                <!-- Submit button and a link styled as a button to cancel the ticket -->
+                <div>
+                    <input type="submit" class="btn btn-primary" value="Book Ticket"/>
+                    <a href="/movies" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

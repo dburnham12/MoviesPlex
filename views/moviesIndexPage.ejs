@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+        crossorigin="anonymous"
+    />  
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+        crossorigin="anonymous"
+    ></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/global.css" />  
+    <link rel="stylesheet" href="/styles/pages/moviesIndexPage.css" />
+    <!-- Display the name of the site and the description Movies -->
+    <title>MoviesPLEX - Movies</title>
+</head>
+<body>
+    <!-- Including the navbar on the page -->
+    <%- include("./partials/navbar") %>
+    <!-- Including the background image used across the site-->
+    <div id="background-image"></div>
+    <main>
+        <!-- Implementing a content container so that we will see the background image on large screens and no background on smaller 
+        screens -->
+        <div id="page-container">
+            <!-- Title of the site with a short tagline -->
+            <div id="title-container">
+                <h2>MoviesPLEX</h2>
+                <p>The best movies around, right at your fingertips!</p>
+            </div>
+            <!-- Filter container used to select a filter and display the results -->
+            <div id="filter-container">
+                <form action="/movies">
+                    <div id="filter-picker">
+                        <!-- 
+                            https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+                            Information Used: Basic information about the ternary operator and its usage to allow for the implementation
+                            of simple conditional statements in the code 
+                            Influence: Adapted from source so that the we can determine which rating is to be selected based off
+                            of the age rating of the current movie
+                        -->
+                        <!-- 
+                            https://stackoverflow.com/questions/34878180/html-select-option-with-ejs 
+                            Information Used: The comments of the article indicate that to set the selected property we must determine
+                            which value is selected and use a conditional statement with a string as the result
+                            Influence: Adapted from source so we can set the selected property based off of the filter provided    
+                        -->
+                        <!-- Filter dropdown selection -->
+                        <label for="filter">Filter movies by age rating</label>
+                        <select id="filter" name="filter">
+                            <option value="All" <%= filter === "All" ? "selected" : "" %>>All</option>
+                            <option value="PG" <%= filter === "PG" ? "selected" : "" %>>PG</option>
+                            <option value="PG-13" <%= filter === "PG-13" ? "selected" : "" %>>PG-13</option>
+                            <option value="R" <%= filter === "R" ? "selected" : "" %>>R</option>
+                        </select>
+                    </div>
+                    <!-- Submit button for the filter dropdown -->
+                    <input type="submit" class="btn btn-secondary">
+                </form>
+                <!-- Display a message indicating the current filter and the number of movies available -->
+                <div id="age-rating-container">
+                    <!-- 
+                        https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+                        Information Used: Basic information about the ternary operator and its usage to allow for the implementation
+                        of simple conditional statements in the code 
+                        Influence: Adapted from source so that we can choose which text to display based off of the filter provided
+                    -->
+                    <h6><%= filter !== "All" ? "Showing movies with age rating " + filter : "Showing all movies" %></h6>
+                    <h6>Movies Available (<%= movies.length %>)</h6>
+                </div>
+            </div>
+            <!-- Movie cards  -->
+            <div id="movie-card-container">
+                <% for(let i = 0; i < movies.length; i++) { %>
+                    <!-- A single movie card representing the movie and its options -->
+                    <div class="movie-card">
+                        <!-- Poster image of the card -->
+                        <img src ="<%=movies[i].poster %>" alt="<%= movies[i].title %> poster"/>
+                        <!-- Card content (below the poster) -->
+                        <div class="movie-card-content">
+                            <!-- Basic info about the movie including title and IMDB rating -->
+                            <div class="movie-card-info">
+                                <h5><%= movies[i].title %></h5>
+                                <h6>IMDB: <%= movies[i].rating.toFixed(1) %></h6>
+                            </div>
+                            <!-- Options for the movie  -->
+                            <div class="movie-button-container">
+                                <div class="movie-button-section">
+                                    <!-- View Movie Button -->
+                                    <a href="/movies/<%=movies[i]._id%>" class="btn btn-light btn-sm">View</a>
+                                    <!-- Edit movie button -->
+                                    <a href="/movies/<%=movies[i]._id%>/edit" class="btn btn-secondary btn-sm">Edit</a>
+                                    <!-- Delete movie button wrapped inside a form to provide route -->
+                                    <form action="/movies/<%= movies[i]._id %>?_method=DELETE" method="post">
+                                        <button class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                </div>
+                                <div class="movie-button-section">
+                                    <!-- Book tickets button -->
+                                    <a href="movies/tickets/<%= movies[i]._id %>" class="btn btn-primary btn-sm">Book Tickets</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+    
+</body>
+</html>

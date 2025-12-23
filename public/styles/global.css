@@ -1,0 +1,31 @@
+/* Global CSS to be applied to every page */
+#page-container {
+    margin: 50px auto 0 auto;
+    padding: 1rem;
+    max-width: 80rem;
+    background-color: black;
+    min-height: calc(100vh - 50px);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+label,
+legend {
+    color: lightgrey;
+}
+
+#background-image {
+    background-image: url("/images/background.jpg");
+    background-size: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+        crossorigin="anonymous"
+    />
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+        crossorigin="anonymous"
+    ></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/pages/movieShowPage.css" />
+    <!-- Display the name of the site and the title of the movie -->
+    <title>MoviesPLEX - <%= movie.title %></title>
+</head>
+<body>
+    <!-- Including the navbar on the page -->
+    <%- include("./partials/navbar") %>
+    <!-- Including the background image used across the site-->
+    <div id="background-image"></div>
+    <main>
+        <!-- Implementing a content container so that we will see the background image on large screens and no background on smaller 
+        screens -->
+        <div id="page-container">
+            <!-- Main container for the movie info -->
+            <div id="movie-container">
+                <!-- Poster image for the movie -->
+                <img src="<%= movie.poster  %>" alt="<%= movie.title %> poster" />
+                <!-- Movie information -->
+                <div id="movie-content">
+                    <!-- Movie title -->
+                    <h1 id="movie-title"><%= movie.title %> (<%= movie.year %>)</h1>
+                    <!-- IMDB Rating and director names-->
+                    <div class="movie-content-section">
+                        <h5>IMDB Rating: <span><%= movie.rating.toFixed(1) %></span></h5>
+                        <h5>Director: <span><%= movie.director  %></span></h5>
+                    </div>
+
+                    <!-- Cast information -->
+                    <h4>Cast: </h4>
+                    <div class="movie-content-section">
+                        <% for(let i = 0; i < movie.cast.length; i++) {%>
+                            <h5><%= movie.cast[i] %></h5>
+                        <% } %> 
+                    </div>
+
+                    <!-- Available showtimes -->
+                    <h4>Showtimes: </h4>
+                    <div class="movie-content-section">
+                        <% for(let i = 0; i < movie.showtimes.length; i++) { %>
+                            <h6 class="badge badge-pill bg-warning"><%= movie.showtimes[i] %></h6>
+                        <% } %>
+                    </div>
+
+                    <!-- Genre and age rating -->
+                    <div class="movie-content-section">
+                        <h5>Genre: <span><%= movie.genre %></span></h5>
+                        <h5>Age Rating: <span><%= movie.ageRating %></span></h5>
+                    </div>
+
+                    <!-- Movie description -->
+                    <h4>Description: </h4>
+                    <div class="movie-content-section">
+                        <p><%= movie.description %></p>
+                    </div>
+                    
+                    <!-- Button to allow a user to book a ticket for the movie we are viewing -->
+                    <div class="movie-content-section">
+                        <a href="/movies/tickets/<%= movie._id %>" class="btn btn-primary">Book Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+</body>
+</html>

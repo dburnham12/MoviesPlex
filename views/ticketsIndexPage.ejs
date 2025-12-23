@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+        crossorigin="anonymous"
+    />
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+        crossorigin="anonymous"
+    ></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/pages/ticketsIndexPage.css" />
+    <!-- Display the name of the site and the description Tickets -->
+    <title>MoviesPLEX - Tickets</title>
+</head>
+<body>
+    <!-- Including the navbar on the page -->
+    <%- include("./partials/navbar") %>
+    <!-- Including the background image used across the site-->
+    <div id="background-image"></div>
+    <main>
+        <!-- Implementing a content container so that we will see the background image on large screens and no background on smaller 
+        screens -->
+        <div id="page-container">
+            <h2>Tickets</h2>
+            <!-- Displaying a message if no tickets were found -->
+            <% if(!tickets.length) { %>
+                <div id="no-ticket-container">
+                    <h1>No Tickets Found</h1>
+                </div>
+            <% } %>
+            <!-- Tickets container which will be a grid of all tickets -->
+            <div id="tickets-container">
+                <% for(let i = 0; i < tickets.length; i++) { %> 
+                    <!-- A single ticket card displaying all relavent info about a ticket -->
+                    <div class="ticket-card">
+                        <div>
+                            <!-- Movie title -->
+                            <h4><%= ticketMovies[i].title %></h4>
+                            <!-- Ticket Confirmation Number -->
+                            <h6>Confirmation Number: <span><%= tickets[i]._id%></span></h6>
+                            <!-- Show Time -->
+                            <h6>Show Time: <span><%= tickets[i].showtime %></span></h6>
+                            <!-- Seat number -->
+                            <h6>Seat Number: <span><%= tickets[i].seatNumber %></span></h6>
+                            <!-- Ticket holder name -->
+                            <h6>Name: <span><%= tickets[i].name %></span></h6>
+                            <!-- Ticked holder email -->
+                            <h6>Email: <span><%= tickets[i].email %></span></h6>
+                        </div>
+                        <div>
+                            <!-- Button to cancel the ticket -->
+                            <form action="/movies/tickets/<%= tickets[i]._id %>?_method=DELETE" method="post">
+                                <button class="btn btn-danger">Cancel Ticket</button>
+                            </form>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+            <div class="pt-3">
+                <!-- Button to return to the movies screen -->
+                <a href="/movies" class="btn btn-secondary">Back To Movies</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

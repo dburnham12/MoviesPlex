@@ -1,0 +1,25 @@
+/* CSS for the index page */
+#main-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#page-content {
+    background-color: black;
+    padding: 1rem;
+    margin: 1rem;
+    border: 1px solid darkgrey;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 40rem;
+}
+
+img {
+    height: 300px;
+    width: auto;
+}

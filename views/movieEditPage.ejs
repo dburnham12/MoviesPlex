@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+        crossorigin="anonymous"
+    />
+    <script 
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" 
+        crossorigin="anonymous"
+    ></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/pages/addEditMovie.css" />
+    <!-- Set title to site name - description including the movie title -->
+    <title>MoviesPLEX - Edit <%= editMovie.title %></title>
+</head>
+<body>
+    <!-- Including the navbar on the page -->
+    <%- include("./partials/navbar") %>
+    <!-- Including the background image used across the site-->
+    <div id="background-image"></div>
+    <main>
+        <!-- Implementing a content container so that we will see the background image on large screens and no background on smaller 
+        screens -->
+        <div id="page-container">
+            <div id="form-container">
+                <!-- title for the page showing which movie we are editing -->
+                <h2>Editing <%= editMovie.title %> </h2>
+                <!-- Sending a patch operation to db using method override -->
+                <form action="/movies/<%= editMovie.id %>?_method=PATCH" method="post">
+                    <!-- Movie title field -->
+                    <div>
+                        <label for="title">Enter a movie title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="<%= editMovie.title %>" required>
+                    </div>
+
+                    <!--
+                        https://www.w3schools.com/tags/att_input_min.asp
+                        Information Used: Used example code to reference how to set up a min and max value for an input field of type number
+                        Influence: Adapted from source to provide a range for the user to select (also used for imdb rating)
+                    -->
+                    <!-- Release year field -->
+                    <div>
+                        <label for="year">Enter a release year</label>
+                        <input type="number" class="form-control" name="year" id="year" min="1900" max="2025" value="<%= editMovie.year %>" required>
+                    </div>
+        
+                    <!-- IMDB rating field -->
+                    <div>
+                        <label for="rating">IMDB Rating</label>
+                        <input type="number" class="form-control" name="rating" id="rating" min="0" max="10" step="0.1" value="<%= editMovie.rating %>" required>
+                    </div>
+                    
+                    <!-- Movie poster field to include a link to the movie poster url -->
+                    <div>
+                        <label for="poster">Enter a movie poster URL address</label>
+                        <input type="text" class="form-control" id="poster" name="poster" value="<%= editMovie.poster %>" required>
+                    </div>
+                    
+                    <!-- Directors name field -->
+                    <div>
+                        <label for="director">Enter the directors name</label>
+                        <input type="text" class="form-control" id="director" name="director" value="<%= editMovie.director %>" required>
+                    </div>
+
+                    <!-- Cast group to input 3 cast member names -->
+                    <div id="cast-group">
+                        <h6>Enter cast names</h6>
+                        <div id="cast-input-container">
+                            <!-- Cast 1 field -->
+                            <div>
+                                <label for="cast1">Cast 1</label>
+                                <input type="text" class="form-control" id="cast1" name="cast" value="<%= editMovie.cast[0] %>">
+                            </div>
+                
+                            <!-- Cast 2 field -->
+                            <div>
+                                <label for="cast2">Cast 2</label>
+                                <input type="text" class="form-control" id="cast2" name="cast" value="<%= editMovie.cast[1] %>">                   
+                            </div>
+
+                            <!-- Cast 3 field -->
+                            <div>
+                                <label for="cast3">Cast 3</label>
+                                <input type="text" class="form-control" id="cast3" name="cast" value="<%= editMovie.cast[2] %>">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Select showtimes checkboxes dynamically created using a for loop -->
+                    <div id="showtime-group">
+                        <h6>Select showtimes</h6>
+                        <% for(let i = 9; i < 21; i++) { %>
+                            <!-- 
+                                https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+                                Information Used: Basic information about the ternary operator and its usage to allow for the implementation
+                                of simple conditional statements in the code 
+                                Influence: Adapted from source so that the use of extra if conditions is limited shortening code mainly
+                                to provide a postfix of AM or PM to the time in question, also used to determine if a checkbox is checked
+                                or not
+                            -->
+                            <!-- 
+                                https://stackoverflow.com/questions/58939132/how-do-i-populate-checkboxes-in-ejs-for-an-edit-route
+                                Information Used: How to dynamically set a checkbox to checked based off of a certian condition
+                                Influence: Adapted from source so that we can dynamically select the checkbox if the showtime
+                                exists in the showtimes array
+                            -->
+                            <!-- hour value will be i % 12 + 1 to compensate for 12 being an AM value -->
+                            <% let hourValue = (i % 12) + 1 %>
+                            <!-- postFix will check if i > 11 as value 11 represents the 12th hour in this case -->
+                            <% let postFix = i > 11 ? "PM" : "AM"; %>
+                            <!-- Form field for on the hour checkboxes -->
+                            <div class="form-check">
+                                <input 
+                                    type="checkbox" 
+                                    class="form-check-input"
+                                    id="showtime<%= i %>" 
+                                    name="showtimes" 
+                                    value="<%= hourValue %>:00 <%= postFix %>"
+                                    <%= editMovie.showtimes.includes(`${hourValue}:00 ${postFix}`) ? "checked" : "" %>
+                                >
+                                <label for="showtime<%= i %>"><%= hourValue %>:00 <%= postFix %></label>
+                            </div>
+                            <!-- Form field for half hour checkboxes -->
+                            <div class="form-check">
+                                <input 
+                                    type="checkbox" 
+                                    class="form-check-input"
+                                    id="showtimehalf<%= i %>" 
+                                    name="showtimes" 
+                                    value="<%= hourValue %>:30 <%= postFix %>"
+                                    <%= editMovie.showtimes.includes(`${hourValue}:30 ${postFix}`) ? "checked" : "" %>
+                                >
+                                <label for="showtimehalf<%= i %>"><%= hourValue %>:30 <%= postFix %></label>
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <!-- Movie genre field -->
+                    <div>
+                        <label for="genre">Enter a genre</label>
+                        <input type="text" class="form-control" id="genre" name="genre" value="<%= editMovie.genre %>" required>
+                    </div>
+                    
+                    <!-- Movie age rating select dropdown -->
+                    <!-- 
+                        https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+                        Information Used: Basic information about the ternary operator and its usage to allow for the implementation
+                        of simple conditional statements in the code 
+                        Influence: Adapted from source so that the we can determine which rating is to be selected based off
+                        of the age rating of the current movie
+                    -->
+                    <!-- 
+                        https://stackoverflow.com/questions/34878180/html-select-option-with-ejs 
+                        Information User: The comments of the article indicate that to set the selected property we must determine
+                        which value is selected and use a conditional statement with a string as the result
+                        Influence: Adapted from source so we can set the selected property based off of the age rating provided    
+                    -->
+                    <div>
+                        <label for="ageRating">Select an age rating</label>
+                        <select name="ageRating" class="form-select" id="ageRating" defaultValue="R">
+                            <option value="PG" <%= editMovie.ageRating === "PG" ? "selected" : "" %>>PG</option>
+                            <option value="PG-13" <%= editMovie.ageRating === "PG-13" ? "selected" : "" %>>PG-13</option>
+                            <option value="R" <%= editMovie.ageRating === "R" ? "selected" : "" %>>R</option>
+                        </select>
+                    </div>
+        
+                    <!-- Movie description field -->
+                    <div>
+                        <label for="description">Enter a description</label>
+                        <textarea id="description" class="form-control" name="description" placeholder="Please enter a description" required><%= editMovie.description %></textarea> 
+                    </div>
+
+                    <!-- Movie edits submit button -->
+                    <div>
+                        <input type="submit" id="submit-button" class="btn btn-secondary" value="Update Movie"/>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <!-- 
+        https://www.w3schools.com/js/js_whereto.asp 
+        Information Used: Info on how to add a script to a webpage
+        Influence: Allows me to perform input validation for checkboxes ensuring that at least one is pressed
+    -->
+    <script src="/scripts/checkboxValidator.js"></script>
+</body>
+</html>
